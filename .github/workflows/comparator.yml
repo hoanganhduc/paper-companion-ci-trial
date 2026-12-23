@@ -1,0 +1,185 @@
+name: comparator
+
+# Trial of the ai-agents-skills comparator gate on a GitHub-hosted runner.
+# Three challenge/solution pairs under Audit/: Core and WithMathlib should be
+# accepted, and Weak should be rejected with statement_mismatch. Every freeze
+# and every judge run uses --paranoid, so the five kernels bundled with Lean run too.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  AAS_COMMIT: afb57b574adf441fe68a1c1f9451a24e78f4f6f6
+  LEAN_VERSION: "4.37.0"
+  LEAN_SHA256: 7b808df6098591a7f3ce1d473e7a6d55043683fc9fb35242db744ce871f25a43
+  BWRAP_VERSION: "0.12.0"
+  BWRAP_SHA256: 9760d007363e3abba7c747489910f9f82d9fca53ba3bd3282e396fa3c97a3314
+  MATHLIB_REV: b19a33db3379b26e9dd8e640ee93c4f0548fca0a
+  # Trial limits for each judge run, proposed by the agent (not defaults):
+  # 30 minutes, 8 GB of memory, at least 2 GB of free disk.
+  JUDGE_TIMEOUT: "1800"
+  JUDGE_MEMORY: 8G
+  JUDGE_MIN_FREE_DISK: 2G
+
+jobs:
+  comparator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - name: Free disk space
+        run: |
+          df -h /
+          for d in /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup \
+                   /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift \
+                   /opt/microsoft /opt/google /usr/lib/jvm /usr/local/share/powershell; do
+            sudo rm -rf "$d"
+            echo "removed $d: $(df -h --output=avail / | tail -1) free"
+          done
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: trial
+          persist-credentials: false
+
+      - name: Fetch the gate at a pinned commit
+        run: |
+          git init -q aas
+          git -C aas fetch -q --depth 1 https://github.com/hoanganhduc/ai-agents-skills "$AAS_COMMIT"
+          git -C aas checkout -q FETCH_HEAD
+          test "$(git -C aas rev-parse HEAD)" = "$AAS_COMMIT"
+          echo "GATE=$PWD/aas/canonical/runtime/skills/lean-strict-verification-gate/lean_strict_verification_gate.py" >> "$GITHUB_ENV"
+
+      - name: Install Lean without elan
+        run: |
+          curl -fsSL -o lean.tar.zst "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          echo "$LEAN_SHA256  lean.tar.zst" | sha256sum -c -
+          TC="$HOME/.elan/toolchains/leanprover--lean4---v$LEAN_VERSION"
+          mkdir -p "$TC"
+          tar --zstd -xf lean.tar.zst -C "$TC" --strip-components=1
+          rm lean.tar.zst
+          "$TC/bin/lean" --version
+          ls "$TC/bin"
+          echo "TC=$TC" >> "$GITHUB_ENV"
+          df -h /
+
+      - name: Build bubblewrap from its release source
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q meson ninja-build libcap-dev pkg-config
+          curl -fsSL -o bwrap.tar.xz "https://github.com/containers/bubblewrap/releases/download/v$BWRAP_VERSION/bubblewrap-$BWRAP_VERSION.tar.xz"
+          echo "$BWRAP_SHA256  bwrap.tar.xz" | sha256sum -c -
+          tar -xf bwrap.tar.xz
+          meson setup "bubblewrap-$BWRAP_VERSION/_build" "bubblewrap-$BWRAP_VERSION" --prefix="$HOME/.local/opt/bubblewrap-$BWRAP_VERSION"
+          ninja -C "bubblewrap-$BWRAP_VERSION/_build" install
+          "$HOME/.local/opt/bubblewrap-$BWRAP_VERSION/bin/bwrap" --version
+
+      - name: Allow the sandbox and a user session
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          sudo loginctl enable-linger "$(id -un)"
+          for i in $(seq 1 20); do test -S "/run/user/$(id -u)/bus" && break; sleep 1; done
+          ls -l "/run/user/$(id -u)/bus"
+          echo "XDG_RUNTIME_DIR=/run/user/$(id -u)" >> "$GITHUB_ENV"
+          echo "DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u)/bus" >> "$GITHUB_ENV"
+
+      - name: Gate doctor with probes
+        run: |
+          mkdir -p results
+          python3 -I -B "$GATE" doctor --probe > results/doctor.json
+          python3 -I - <<'PY'
+          import json
+          import sys
+          c = json.load(open("results/doctor.json"))["comparator"]
+          probe = (c.get("sandbox_probe") or {}).get("status")
+          print("bwrap:", c["bwrap"].get("status"), c["bwrap"].get("version"), "sandbox_probe:", probe)
+          for t in c.get("toolchains", []):
+              print("toolchain:", t.get("name"), "supported:", t.get("supported"), "has_comparator:", t.get("has_comparator"))
+          sys.exit(0 if probe == "ok" else 1)
+          PY
+
+      - name: Trusted Mathlib store
+        run: |
+          STORE="$HOME/.local/share/ai-agents-skills/lean-store/v$LEAN_VERSION-mathlib-${MATHLIB_REV:0:7}"
+          mkdir -p -m 0700 "$STORE"
+          cd "$STORE"
+          printf 'leanprover/lean4:v%s\n' "$LEAN_VERSION" > lean-toolchain
+          printf 'name = "aas_lean_store"\nversion = "0.1.0"\n\n[[require]]\nname = "mathlib"\ngit = "https://github.com/leanprover-community/mathlib4.git"\nrev = "%s"\n' "$MATHLIB_REV" > lakefile.toml
+          /usr/bin/time -f 'lake update: %e s, max RSS %M KB' env -i PATH="$TC/bin:/usr/bin:/bin" HOME="$HOME" LANG=C.UTF-8 "$TC/bin/lake" update
+          env -i PATH="$TC/bin:/usr/bin:/bin" HOME="$HOME" LANG=C.UTF-8 "$TC/bin/lake" build --no-build Mathlib
+          rm -rf "$HOME/.cache/mathlib"
+          echo "STORE=$STORE" >> "$GITHUB_ENV"
+          du -sh "$STORE"
+          df -h /
+
+      - name: Freeze and judge each pair
+        run: |
+          # The gate's caller starts a run only when the 1-minute load is at most
+          # cores - 1 and MemAvailable is at least the memory limit. Up to 10 checks,
+          # 30 seconds apart (numbers chosen by the agent for this trial).
+          host_ready() {
+            for i in $(seq 1 10); do
+              if python3 -I -c 'import os, sys; load = os.getloadavg()[0]; avail = int([l.split()[1] for l in open("/proc/meminfo") if l.startswith("MemAvailable:")][0]); sys.exit(0 if load <= os.cpu_count() - 1 and avail >= 8 * 1024 * 1024 else 1)'; then
+                return 0
+              fi
+              sleep 30
+            done
+            return 1
+          }
+          judge() {
+            name="$1"; theorem="$2"; workspace="$3"
+            out="$RUNNER_TEMP/frozen-$name"
+            args=(--source "$GITHUB_WORKSPACE/trial/Audit/$name/Challenge.lean" --theorem "$theorem" --toolchain "leanprover/lean4:v$LEAN_VERSION" --paranoid --out "$out")
+            if [ "$workspace" = store ]; then args+=(--workspace "$STORE"); fi
+            python3 -I -B "$GATE" challenge-freeze "${args[@]}" > "results/$name-freeze.json" || true
+            sha="$(python3 -I -c 'import json, sys; print(json.load(open(sys.argv[1])).get("record_sha256", ""))' "results/$name-freeze.json")"
+            if [ -z "$sha" ]; then echo "$name: freeze refused"; return 0; fi
+            if ! host_ready; then echo '{"comparator_status": "not_run", "reason": "host busy"}' > "results/$name-comparator.json"; return 0; fi
+            df -h --output=avail / | tail -1 > "results/$name-disk-before.txt"
+            /usr/bin/time -o "results/$name-time.txt" -f '%e s, max RSS %M KB' \
+              python3 -I -B "$GATE" comparator --input "$GITHUB_WORKSPACE/trial" --challenge-record "$out/challenge.json" \
+              --challenge-record-sha256 "$sha" --solution-module "Audit.$name.Solution" --paranoid \
+              --timeout "$JUDGE_TIMEOUT" --memory-limit "$JUDGE_MEMORY" --min-free-disk "$JUDGE_MIN_FREE_DISK" \
+              > "results/$name-comparator.json" 2> "results/$name-comparator.err" || true
+            df -h --output=avail / | tail -1 > "results/$name-disk-after.txt"
+          }
+          judge Core CiTrial.add_zero_right core
+          judge WithMathlib CiTrial.sum_range_id_mul_two store
+          judge Weak CiTrial.lt_add_one core
+
+      - name: Summary
+        if: always()
+        run: |
+          python3 -I - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json
+          import sys
+          from pathlib import Path
+          expected = {"Core": ("accepted", ""), "WithMathlib": ("accepted", ""), "Weak": ("rejected", "statement_mismatch")}
+          print("| Pair | Expected | Status | Rejection kind | Time | Disk free before/after |")
+          print("|---|---|---|---|---|---|")
+          ok = True
+          for name, want in expected.items():
+              p = Path(f"results/{name}-comparator.json")
+              r = json.loads(p.read_text()) if p.exists() and p.read_text().strip() else {}
+              got = (r.get("comparator_status", "missing"), r.get("comparator_rejection_kind", ""))
+              ok = ok and got == want
+              t = Path(f"results/{name}-time.txt")
+              b, a = Path(f"results/{name}-disk-before.txt"), Path(f"results/{name}-disk-after.txt")
+              disk = f"{b.read_text().strip()} / {a.read_text().strip()}" if b.exists() and a.exists() else ""
+              print(f"| {name} | {' '.join(x for x in want if x)} | {got[0]} | {got[1]} | {t.read_text().strip() if t.exists() else ''} | {disk} |")
+          sys.exit(0 if ok else 1)
+          PY
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: comparator-results
+          path: results/
