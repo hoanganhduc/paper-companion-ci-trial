@@ -1,0 +1,25 @@
+\section{Introduction}\label{sec:intro}
+
+Sums of consecutive odd numbers and sums of cubes have simple closed forms.
+Nicomachus observed that the cubes are sums of consecutive odd
+numbers~\cite{nicomachus}: $1 = 1$, $8 = 3 + 5$, $27 = 7 + 9 + 11$, and so on.
+In this paper, we prove the following identity, known as Nicomachus's theorem,
+and recover his observation from it.
+
+% lax begin SamplePaper.nicomachus
+\begin{restatable}{theorem}{nicomachus}\label{thm:main}
+For every integer $n \ge 0$,
+\[
+  \sum_{i=0}^{n} i^3 = \Bigl( \sum_{i=0}^{n} i \Bigr)^2 .
+\]
+\end{restatable}
+% lax end
+
+Every numbered result of this paper is also proved in Lean~4 with
+Mathlib~\cite{mathlib}. The companion repository of the paper links each
+statement to its Lean proof.
+
+The rest of this paper is organized as follows. In \cref{sec:sums}, we define
+the triangular numbers and prove two lemmas, one about the triangular numbers
+and one about the odd numbers. In \cref{sec:cubes}, we prove
+\cref{thm:main} and derive two corollaries.

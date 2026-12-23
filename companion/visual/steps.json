@@ -1,0 +1,42 @@
+{
+ "schema_version": "paper-companion.visual.v1",
+ "kind": "steps",
+ "records": [
+  {
+   "id": "thm:main.proof",
+   "item": "thm:main",
+   "index": 1,
+   "tex_sha256": "dbf14df9b53a6dc0bc3d2b93982958232b98c5fb27c5349e5cdf76b75ec2a5ef"
+  },
+  {
+   "id": "lem:gauss.proof",
+   "item": "lem:gauss",
+   "index": 1,
+   "tex_sha256": "2930ae6ef1053dcdbcdd2ee917b05af3d86364c21eb831105779d8db800f8628"
+  },
+  {
+   "id": "lem:odd.proof",
+   "item": "lem:odd",
+   "index": 1,
+   "tex_sha256": "25115ee66aeafc2d3d0a55ea2c61bebc243be73748d4af5f48004f12b87a0f5c"
+  },
+  {
+   "id": "lem:step.proof",
+   "item": "lem:step",
+   "index": 1,
+   "tex_sha256": "951fc7e163575f5e32ac935de6b3f3cacb62ce122fe6a5219b62fe21381949af"
+  },
+  {
+   "id": "cor:odd.proof",
+   "item": "cor:odd",
+   "index": 1,
+   "tex_sha256": "e891491156ef24327df48967fca7f00c132a6490076c8a4edb220d1f3a348a72"
+  },
+  {
+   "id": "cor:closed.proof",
+   "item": "cor:closed",
+   "index": 1,
+   "tex_sha256": "6a43aef8474b8d52ad503ba77fac3e5b9733e9bd83b3ed7143fabc7c98b33434"
+  }
+ ]
+}

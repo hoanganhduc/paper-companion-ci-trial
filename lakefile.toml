@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0
+name = "SamplePaper"
+defaultTargets = ["SamplePaper"]
+# Lake 4.37 warns, for every job, about each import of Mathlib (a module-system package) from a
+# file without a `module` header; the repeated warnings fill the build log and the .trace files.
+allowNonModules = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+
+[[lean_lib]]
+name = "SamplePaper"
+
+# A main theorem's frozen statement lives in audit/<Theorem>/, outside this Lake project: its modules
+# keep the names of the modules they copy, and the comparator gate builds them in a workspace of its own.

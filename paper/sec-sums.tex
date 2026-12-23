@@ -1,0 +1,52 @@
+\section{Triangular numbers and odd numbers}\label{sec:sums}
+
+This section defines the triangular numbers and proves the two facts that
+\cref{sec:cubes} uses: a closed form for twice a triangular number
+(\cref{lem:gauss}), and the sum of the first $n$ odd numbers
+(\cref{lem:odd}).
+
+% lax begin SamplePaper.triangular
+\begin{definition}\label{def:triangular}
+For an integer $n \ge 0$, the \emph{$n$-th triangular number} is
+$T_n = \sum_{i=0}^{n} i$.
+\end{definition}
+% lax end
+
+For example, $T_0 = 0$, $T_1 = 1$, $T_2 = 3$ and $T_3 = 6$. The next lemma is
+the formula that Gauss is said to have found as a schoolboy.
+
+% lax begin SamplePaper.two_mul_triangular
+\begin{lemma}\label{lem:gauss}
+For every integer $n \ge 0$, we have $2T_n = n(n + 1)$.
+\end{lemma}
+\begin{proof}
+We use induction on $n$. For $n = 0$, both sides are $0$. For the induction
+step,
+% lax begin SamplePaper.triangular_succ
+the sum that defines $T_{n+1}$ is the sum that defines $T_n$ followed by the
+term $n + 1$, so $T_{n+1} = T_n + (n + 1)$.
+% lax end
+By the induction hypothesis,
+\[
+  2T_{n+1} = 2T_n + 2(n + 1) = n(n + 1) + 2(n + 1) = (n + 1)(n + 2).
+\]
+This completes the induction.
+\end{proof}
+% lax end
+
+The second lemma counts odd numbers. The first $n$ odd numbers are
+$2i + 1$ for $0 \le i < n$.
+
+% lax begin SamplePaper.sum_odd
+\begin{lemma}\label{lem:odd}
+For every integer $n \ge 0$, the sum of the first $n$ odd numbers is $n^2$:
+\[
+  \sum_{i=0}^{n-1} (2i + 1) = n^2 .
+\]
+\end{lemma}
+\begin{proof}
+We use induction on $n$. The empty sum is $0 = 0^2$. If the sum of the first
+$n$ odd numbers is $n^2$, then the sum of the first $n + 1$ odd numbers is
+$n^2 + (2n + 1) = (n + 1)^2$.
+\end{proof}
+% lax end

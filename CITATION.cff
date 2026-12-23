@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: Apache-2.0
+cff-version: 1.2.0
+message: "If you use this repository, please cite the paper."
+type: software
+title: "Companion repository of the paper Sums of odd numbers and of cubes"
+license: Apache-2.0
+authors:
+  - family-names: "Author"
+    given-names: "Sample"
+preferred-citation:
+  type: article
+  title: "Sums of odd numbers and of cubes"
+  authors:
+    - family-names: "Author"
+      given-names: "Sample"
+  url: "https://arxiv.org/abs/0000.00000"
+  identifiers:
+    - type: other
+      value: "arXiv:0000.00000"

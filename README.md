@@ -1,52 +1,203 @@
-# paper-companion CI trial
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Sums of odd numbers and of cubes
 
-This repository is a temporary trial. It checks whether the comparator gate of
-[ai-agents-skills](https://github.com/hoanganhduc/ai-agents-skills)
-(`lean-strict-verification-gate`) can judge Lean proofs on a GitHub-hosted
-runner. The result decides how companion repositories of papers check their
-main theorems in continuous integration.
+This is the companion repository of the paper *Sums of odd numbers and of cubes* by Sample Author,
+[arXiv:0000.00000](https://arxiv.org/abs/0000.00000). It holds the LaTeX
+source of the paper, a Lean 4 formalization of its main results, the GitHub
+Actions that check the Lean code, and the source of the companion website.
 
-## What is judged
+This is a test repository of [ai-agents-skills](https://github.com/hoanganhduc/ai-agents-skills). The paper is
+a sample that an AI assistant (Claude) wrote to try the paper-companion template; it contains no new
+mathematics, it is not on arXiv, and the arXiv number above is a placeholder.
 
-Each folder under `Audit/` holds a frozen statement (`Challenge.lean`, proved by
-`sorry`) and a proof under the same name (`Solution.lean`).
+Website: https://hoanganhduc.github.io/paper-companion-ci-trial/
 
-| Pair | Imports | Expected result |
+[![verify-lean](https://github.com/hoanganhduc/paper-companion-ci-trial/actions/workflows/verify-lean.yml/badge.svg?branch=main)](https://github.com/hoanganhduc/paper-companion-ci-trial/actions/workflows/verify-lean.yml)
+[![comparator](https://github.com/hoanganhduc/paper-companion-ci-trial/actions/workflows/comparator.yml/badge.svg?branch=main)](https://github.com/hoanganhduc/paper-companion-ci-trial/actions/workflows/comparator.yml)
+
+A badge shows only whether the latest run of a workflow on the main branch
+passed. A red badge can also mean that the runner failed, for example because
+it ran out of disk or the sandbox did not start.
+
+## Main results
+
+| In the paper | Lean name | File |
 |---|---|---|
-| `Audit/Core` | core Lean only | accepted |
-| `Audit/WithMathlib` | Mathlib | accepted |
-| `Audit/Weak` | core Lean only | rejected with `statement_mismatch`: the solution proves `n ≤ n + 1`, the challenge asks for `n < n + 1` |
+| Theorem 1.1 (Nicomachus's theorem) | `SamplePaper.nicomachus` | [SamplePaper/Cubes.lean](SamplePaper/Cubes.lean) |
 
-## What the workflow does
+[CORRESPONDENCE.md](CORRESPONDENCE.md) puts each printed statement next to its
+Lean statement and records who compared them, and when.
 
-[`.github/workflows/comparator.yml`](.github/workflows/comparator.yml):
+## Scope and faithfulness
 
-1. frees disk space by removing preinstalled tools;
-2. fetches the gate at a pinned commit of ai-agents-skills;
-3. installs Lean 4.37.0 from its release archive, checked against its sha256,
-   without elan;
-4. builds bubblewrap 0.12.0 from its release source, checked against its
-   sha256, because the gate needs bubblewrap 0.12.0 or later and the runner
-   ships an older one;
-5. allows unprivileged user namespaces and starts a user session, so that the
-   sandbox and the memory limit work;
-6. runs `doctor --probe` and stops unless the sandbox starts;
-7. builds a trusted Mathlib store at Mathlib commit `b19a33d` with Mathlib's
-   prebuilt files;
-8. freezes each challenge on the runner and judges each solution in its own
-   run, both with `--paranoid` so the five kernels bundled with Lean run too,
-   with a 30-minute limit, 8 GB of memory and at least 2 GB of free disk. These
-   limits were proposed by the agent for this trial; they are not defaults;
-9. writes a summary table and uploads the gate's JSON output.
+- Theorem 1.1 and Corollary 3.3: the Lean statements write the sum $0 + 1 + \dots + n$ as
+  `triangular n` (Definition 2.1), and the integers $n \ge 0$ are natural numbers.
+- Corollary 3.2: the Lean statement gives the sum of the odd numbers $2i + 1$ with
+  $T_n \le i < T_{n+1}$; it does not state that there are $n + 1$ of them, which follows from
+  `triangular_succ`.
+
+No person has yet compared the statements; see [CORRESPONDENCE.md](CORRESPONDENCE.md).
+
+## Consistency checks of the definitions
+
+This repository does not yet check that its definitions are non-vacuous. A
+definition copied into a Challenge can be vacuous without the comparator
+noticing, because the Challenge and the proof use the same definition.
+
+## Checks against frozen statements
+
+| Statement | Main theorem | Proved in |
+|---|---|---|
+| [audit/Nicomachus](audit/Nicomachus) | `SamplePaper.nicomachus` | [SamplePaper/Cubes.lean](SamplePaper/Cubes.lean) |
+
+Each `audit/<Theorem>/` is a frozen statement of a main theorem, called the
+Challenge. Its root file `AASChallenge.lean` states the theorem and ends in
+`sorry`; the other files copy, under the same module names, the declarations
+the statement uses from this library and its dependencies, with the same
+import lines, so that Lean elaborates them as it does here. The Challenge
+imports nothing else outside Mathlib. The comparator accepts the library's
+proof only if it proves exactly the frozen statement, with the same
+definitions, uses only the permitted axioms, and every kernel bundled with Lean
+accepts it.
+
+## How to build and check
+
+Measured on a 4-core aarch64 machine with `LEAN_NUM_THREADS=2` and the prebuilt Mathlib files:
+the build took 30 seconds, `challenge-freeze` 170 seconds and `comparator --paranoid` 28 seconds.
+
+1. Install the Lean release named in `lean-toolchain`.
+2. Fetch the prebuilt Mathlib files: `lake exe cache get`.
+3. Build the library: `lake build -q`. A good build prints no warning and no
+   `declaration uses 'sorry'`.
+4. Print the axioms of the main theorems:
+   `lake env lean SamplePaper/Meta/AxiomsAudit.lean`. Each main theorem
+   should depend on no axiom, or only on some of `propext`, `Classical.choice`
+   and `Quot.sound`.
+5. Judge each main theorem with the lean-strict-verification-gate of
+   [ai-agents-skills](https://github.com/hoanganhduc/ai-agents-skills), at the
+   commit stored in the repository variable `AAS_COMMIT`:
+   `challenge-freeze --source-dir audit/<Theorem>`, which builds and exports
+   the Challenge in a sandbox, then `comparator --paranoid`.
+   `.github/workflows/comparator.yml` shows the exact commands.
+
+## What GitHub Actions checks
+
+- `verify-lean.yml`, on every push to `main`, on pull requests and by hand:
+  installs the pinned Lean release, checked against its sha256; builds the
+  library and fails on any warning, info message or `sorry`; checks that every
+  main theorem in `companion/correspondence.json` appears exactly once in the
+  output of `AxiomsAudit.lean` and uses only the axioms listed for it. It saves
+  the results, with the fingerprint of the Lean content they belong to and the
+  facts of the marked Lean names that the site's cards show, as the artifact
+  `verify-lean-results`.
+- `comparator.yml`, on every push to `main` and by hand, never on pull requests:
+  freezes each Challenge on the runner, where the gate builds and exports it in
+  a bubblewrap sandbox, and judges the library's proof against it with the
+  gate, with `--paranoid`, in the same sandbox. A theorem without a Challenge is
+  reported as "no frozen statement".
+- `site.yml`: by hand only, on `main`. It gathers the latest results of
+  `verify-lean` and `comparator` whose Lean content matches this commit,
+  including results that failed, into `verification.json`; builds the PDF, the
+  Lean view and the visual view with the paper-companion lane of
+  ai-agents-skills at the commit in `AAS_COMMIT`; and writes a summary that
+  lists failures first. It publishes to GitHub Pages only when the run is
+  started with "publish" ticked; give the `github-pages` environment a required
+  reviewer so that publishing also waits for the author's approval.
+
+## Limits of the Lean checks
+
+- The checks trust the Lean kernel, Mathlib, the pinned Lean release,
+  bubblewrap, the gate at the pinned commit of ai-agents-skills, and the machine
+  that ran them (a GitHub runner, or the author's machine).
+- The main theorems may use the axioms `propext`, `Classical.choice` and
+  `Quot.sound`.
+- No machine checks that a Lean statement means the same as the printed one.
+  [CORRESPONDENCE.md](CORRESPONDENCE.md) records who compared them, and when.
+- The comparator compares statements symbol by symbol, and it checks only the
+  main theorems that have a Challenge.
+- A definition can be vacuous; see "Consistency checks of the definitions".
+- The sha256 of each Challenge is stored in this repository, so it only catches
+  accidental edits. The author keeps the Challenges correct.
+- A result produced on the author's machine is the author's report. Logs on
+  GitHub expire.
+
+## Imported formalizations
+
+None; the library depends only on Mathlib.
+
+## Repository layout
+
+- `paper/`: LaTeX source of the paper. Passages that match a Lean declaration
+  are wrapped in `% lax begin <Lean name>` and `% lax end`.
+- `SamplePaper/`: the Lean library; `SamplePaper/Meta/AxiomsAudit.lean`
+  prints the axioms of the main theorems.
+- `audit/`: one frozen statement (Challenge) per main theorem, outside the
+  Lake project; the comparator gate builds each in a workspace of its own.
+- `companion/correspondence.json`: for each main theorem, its label in the
+  paper, its Lean name, its Challenge and sha256, its permitted axioms and the
+  state of the comparison with the paper.
+- `.github/workflows/`: the three workflows above.
+
+## Website build tools
+
+The site is built by `site.yml` with pdfLaTeX, biber, pandoc, poppler and
+Graphviz from Ubuntu, and with pdf.js, Shiki and KaTeX at the versions that
+`tools/paper-companion/package-lock.json` of ai-agents-skills pins at the
+commit in `AAS_COMMIT`. Lean code is coloured and formulas are written when the
+site is built; of these libraries, only pdf.js is published with the pages.
+
+## Citation and licence
+
+- Citation: [CITATION.cff](CITATION.cff).
+- Licence: the code is under the Apache License 2.0 ([LICENSE](LICENSE)); the
+  paper text in `paper/` is under CC-BY-4.0 ([paper/LICENSE](paper/LICENSE)).
 
 ## Credits
 
-- `lake comparator` and the bundled kernels are part of
-  [Lean](https://github.com/leanprover/lean4); the Mathlib challenge uses
-  [Mathlib](https://github.com/leanprover-community/mathlib4); the sandbox is
-  [bubblewrap](https://github.com/containers/bubblewrap).
-- The pairing of a frozen `Challenge.lean` with a `Solution.lean` is inspired by
-  [HighContrastHomogenization](https://github.com/scottnarmstrong/HighContrastHomogenization).
-- Removing preinstalled tools to make room for Mathlib on a GitHub runner is
-  inspired by
-  [LeanAutoformalizationSkills](https://github.com/scottnarmstrong/LeanAutoformalizationSkills).
+**Paper and Lean view.** The view of the paper beside its Lean statements, and
+the passage markers `% lax begin <name>` and `% lax end`, follow the design of
+the Lax archive, https://laxarchive.org (Édouard Bonnet, Jan Dreier, Clemens
+Kuske). This site is an independent implementation, is not part of Lax, and
+uses no code, styles, interface text, fonts or other assets of Lax.
+
+**Visual paper.** The visual paper follows the visual-paper method in
+math-paper-skills, https://github.com/amelieloher/math-paper-skills, skill
+`visual-paper`, commit fb1899d. Copyright (c) 2026 Scott Armstrong and Amélie
+Loher. Licensed under the Creative Commons Attribution 4.0 International
+License, https://creativecommons.org/licenses/by/4.0/. We restated the method in
+our own words and changed it: the site is built from the paper's own
+repository, prepared locally and published after the author's review; there is
+no arXiv watcher and no automatic deployment; audit verdicts use the
+claim-ledger values of ai-agents-skills (`imprecise` is recorded as `partial`);
+each explanation sentence shows its citations and its check on the page; pages
+are static, one per statement, with static graph pictures; Lean status comes
+from this repository's own verification records; figures are made with our own
+tools; planted-error trials run only with the author's consent for each trial,
+and rates and sample sizes are the author's choice; pages are checked in
+Chromium only, not in WebKit; site prose follows the author's writing rules.
+The design is also inspired by two visual companions:
+https://scottnarmstrong.github.io/hcp-visual-paper/, to Armstrong, Kuusi and
+Loher, *Homogenization at a polynomial scale in high contrast*, and
+https://amelieloher.github.io/DF-visual-paper/, to Loher, Mooney and Mouhot,
+*Döblin–Fourier cancellation and kinetic Aleksandrov estimates*. We found no
+licence that grants reuse of those sites' own code, styles, text or images, and
+this site uses none of them.
+
+**Lean checks and README.** The README layout, the correspondence table, the
+axiom-audit module and the frozen Challenge statements that the comparator
+checks the library against are modelled on HighContrastHomogenization,
+https://github.com/scottnarmstrong/HighContrastHomogenization (Armstrong, Kuusi,
+Loher; Apache-2.0). Files adapted from it keep its licence notice and state what
+was changed. The comparator checks run Lean's `lake comparator` through the
+lean-strict-verification-gate of ai-agents-skills. Removing preinstalled tools to
+make room for Mathlib on a GitHub runner is inspired by
+LeanAutoformalizationSkills,
+https://github.com/scottnarmstrong/LeanAutoformalizationSkills.
+
+**Third-party software.** The website publishes pdf.js (Apache-2.0) with its
+licence text; [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt) lists every
+third-party file published with the website.
+
+**Related tools.** Dependency graphs of formalization projects are familiar
+from leanblueprint, https://github.com/PatrickMassot/leanblueprint; this site
+does not use it.

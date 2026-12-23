@@ -1,0 +1,27 @@
+{
+ "schema_version": "paper-companion.correspondence.v1",
+ "paper": {
+  "title": "Sums of odd numbers and of cubes",
+  "arxiv_id": "0000.00000"
+ },
+ "theorems": [
+  {
+   "paper_label": "Theorem 1.1 (thm:main)",
+   "lean_name": "SamplePaper.nicomachus",
+   "library_file": "SamplePaper/Cubes.lean",
+   "challenge": {
+    "path": "audit/Nicomachus",
+    "sha256": "4a06f9aa9dc012b817146218944f9c453818ef599a04d25fbbcbdf405eb5894c",
+    "solution_module": "SamplePaper.Cubes"
+   },
+   "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "review": {
+    "status": "pending"
+   }
+  }
+ ]
+}
