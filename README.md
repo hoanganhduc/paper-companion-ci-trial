@@ -67,20 +67,40 @@ the build took 30 seconds, `challenge-freeze` 170 seconds and `comparator --para
 
 1. Install the Lean release named in `lean-toolchain`.
 2. Fetch the prebuilt Mathlib files: `lake exe cache get`.
-3. Build the library: `lake build -q --iofail`. A good build prints no warning
+3. Before anything is compiled, scan the Lean sources with the scan of the
+   lean-strict-verification-gate of
+   [ai-agents-skills](https://github.com/hoanganhduc/ai-agents-skills), at the
+   commit stored in the repository variable `AAS_COMMIT`. The scan refuses what
+   runs code, or widens what the proofs rest on, when Lean compiles or checks a
+   file: `#eval`, `#exit`, `#check_failure`, `#guard_msgs`, `IO.Process`,
+   `run_cmd`, `run_tac`, `elab`, `elab_rules`, `by_elab`, elaborator
+   attributes (`command_elab`, `term_elab`, `tactic`), `initialize`,
+   `@[extern]` and other foreign declarations, `axiom`, `unsafe`,
+   `native_decide`, `decide +native`, `ofReduceBool`, `ofReduceNat`,
+   `trustCompiler`, `reduceBool` and `reduceNat`; in the library, also
+   `sorry`, `admit` and `sorryAx`. A file of the library may import only Lean's
+   own modules, the packages `lake-manifest.json` pins and the library itself;
+   a Challenge file, only Lean's own modules, Mathlib, the packages Mathlib pins
+   and the files of its Challenge.
+4. Build the library: `lake build -q --iofail`. A good build prints no warning
    and no info message, so no declaration uses `sorry`; `--iofail` makes info
    messages, such as the output of `#eval`, fail the build, which `-q` alone
    would hide.
-4. Print the axioms of the main theorems:
+5. Print the axioms of the main theorems:
    `lake env lean SamplePaper/Meta/AxiomsAudit.lean`. Each main theorem
    should depend on no axiom, or only on some of `propext`, `Classical.choice`
    and `Quot.sound`.
-5. Judge each main theorem with the lean-strict-verification-gate of
-   [ai-agents-skills](https://github.com/hoanganhduc/ai-agents-skills), at the
-   commit stored in the repository variable `AAS_COMMIT`:
+6. Audit the axioms of every theorem and lemma of the library, and of every
+   other declaration the paper marks, with the gate's `axiom-audit --strict`,
+   and replay every module of the library in Lean's kernel with the gate's
+   `kernel-check --strict`.
+7. Judge each main theorem with the gate:
    `challenge-freeze --source-dir audit/<Theorem>`, which builds and exports
    the Challenge in a sandbox, then `comparator --paranoid`.
-   `.github/workflows/comparator.yml` shows the exact commands.
+
+The paper-companion lane of ai-agents-skills runs steps 3 to 6 with its command
+`lean-checks` and step 7 with `judge`, as the workflows below do; its `check`
+runs both on the author's machine.
 
 ## What GitHub Actions checks
 
@@ -107,6 +127,10 @@ the build took 30 seconds, `challenge-freeze` 170 seconds and `comparator --para
   started with "publish" ticked; give the `github-pages` environment a required
   reviewer so that publishing also waits for the author's approval.
 
+The results that `verify-lean` and `comparator` save are artifacts, which GitHub
+deletes after the repository's retention period (90 days unless the repository
+sets fewer). Run `site.yml` before then, or keep the results elsewhere.
+
 ## Limits of the Lean checks
 
 - The checks trust the Lean kernel, Mathlib, the pinned Lean release,
@@ -118,6 +142,8 @@ the build took 30 seconds, `challenge-freeze` 170 seconds and `comparator --para
   [CORRESPONDENCE.md](CORRESPONDENCE.md) records who compared them, and when.
 - The comparator compares statements symbol by symbol, and it checks only the
   main theorems that have a Challenge.
+- The axiom audit names declarations one by one, so it cannot check a private
+  declaration; `verification.json` lists what it could not check individually.
 - A definition can be vacuous; see "Consistency checks of the definitions".
 - The sha256 of each Challenge is stored in this repository, so it only catches
   accidental edits. The author keeps the Challenges correct.
