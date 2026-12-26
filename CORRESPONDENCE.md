@@ -14,21 +14,21 @@ The paper has 7 numbered statements. Lean declarations are marked at 7 of them.
 
 | Number | Label | Page | Lines | Verbatim statement | Lean name | File | External hypotheses | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Theorem 1.1 | `thm:main` | page 1 | [41–46](paper/paper.tex#L41-L46) | [Text](#theorem-11) | [`SamplePaper.nicomachus`](SamplePaper/Cubes.lean#L27) | [SamplePaper/Cubes.lean](SamplePaper/Cubes.lean) | None | The sum inside the square is `SamplePaper.triangular n`. |
-| Definition 2.1 | `def:triangular` | page 2 | [65–68](paper/paper.tex#L65-L68) | [Text](#definition-21) | [`SamplePaper.triangular`](SamplePaper/Basic.lean#L15) | [SamplePaper/Basic.lean](SamplePaper/Basic.lean) | None | — |
-| Lemma 2.2 | `lem:gauss` | page 2 | [75–77](paper/paper.tex#L75-L77) | [Text](#lemma-22) | [`SamplePaper.two_mul_triangular`](SamplePaper/Sums.lean#L23) | [SamplePaper/Sums.lean](SamplePaper/Sums.lean) | None | — |
-| Lemma 2.3 | `lem:odd` | page 2 | [97–102](paper/paper.tex#L97-L102) | [Text](#lemma-23) | [`SamplePaper.sum_odd`](SamplePaper/Sums.lean#L31) | [SamplePaper/Sums.lean](SamplePaper/Sums.lean) | None | — |
-| Lemma 3.1 | `lem:step` | page 3 | [124–126](paper/paper.tex#L124-L126) | [Text](#lemma-31) | [`SamplePaper.triangular_sq_succ`](SamplePaper/Cubes.lean#L17) | [SamplePaper/Cubes.lean](SamplePaper/Cubes.lean) | None | — |
-| Corollary 3.2 | `cor:odd` | page 3 | [175–178](paper/paper.tex#L175-L178) | [Text](#corollary-32) | [`SamplePaper.cube_eq_sum_odd`](SamplePaper/Cubes.lean#L34) | [SamplePaper/Cubes.lean](SamplePaper/Cubes.lean) | None | The sum is over a half-open interval. Its length follows from `SamplePaper.triangular_succ`. |
-| Corollary 3.3 | `cor:closed` | page 4 | [192–195](paper/paper.tex#L192-L195) | [Text](#corollary-33) | [`SamplePaper.four_mul_sum_cubes`](SamplePaper/Cubes.lean#L47) | [SamplePaper/Cubes.lean](SamplePaper/Cubes.lean) | None | — |
+| Theorem 1.1 | `thm:main` | page 1 | [42–47](paper/paper.tex#L42-L47) | [Text](#theorem-11) | [`SamplePaper.nicomachus`](SamplePaper/Cubes.lean#L27) | [SamplePaper/Cubes.lean](SamplePaper/Cubes.lean) | None | The sum inside the square is `SamplePaper.triangular n`. |
+| Definition 2.1 | `def:triangular` | page 2 | [66–69](paper/paper.tex#L66-L69) | [Text](#definition-21) | [`SamplePaper.triangular`](SamplePaper/Basic.lean#L15) | [SamplePaper/Basic.lean](SamplePaper/Basic.lean) | None | — |
+| Lemma 2.2 | `lem:gauss` | page 2 | [76–78](paper/paper.tex#L76-L78) | [Text](#lemma-22) | [`SamplePaper.two_mul_triangular`](SamplePaper/Sums.lean#L23) | [SamplePaper/Sums.lean](SamplePaper/Sums.lean) | None | — |
+| Lemma 2.3 | `lem:odd` | page 2 | [98–103](paper/paper.tex#L98-L103) | [Text](#lemma-23) | [`SamplePaper.sum_odd`](SamplePaper/Sums.lean#L31) | [SamplePaper/Sums.lean](SamplePaper/Sums.lean) | None | — |
+| Lemma 3.1 | `lem:step` | page 3 | [125–127](paper/paper.tex#L125-L127) | [Text](#lemma-31) | [`SamplePaper.triangular_sq_succ`](SamplePaper/Cubes.lean#L17) | [SamplePaper/Cubes.lean](SamplePaper/Cubes.lean) | None | — |
+| Corollary 3.2 | `cor:odd` | page 3 | [176–179](paper/paper.tex#L176-L179) | [Text](#corollary-32) | [`SamplePaper.cube_eq_sum_odd`](SamplePaper/Cubes.lean#L34) | [SamplePaper/Cubes.lean](SamplePaper/Cubes.lean) | None | The sum is over a half-open interval. Its length follows from `SamplePaper.triangular_succ`. |
+| Corollary 3.3 | `cor:closed` | page 4 | [193–196](paper/paper.tex#L193-L196) | [Text](#corollary-33) | [`SamplePaper.four_mul_sum_cubes`](SamplePaper/Cubes.lean#L47) | [SamplePaper/Cubes.lean](SamplePaper/Cubes.lean) | None | — |
 
 ## Marked passages outside the numbered statements
 
 | Passage | Lines | Lean names | Files |
 | --- | --- | --- | --- |
-| The recurrence in the proof of Lemma 2.2 | [81–84](paper/paper.tex#L81-L84) | [`SamplePaper.triangular_succ`](SamplePaper/Sums.lean#L18) | [SamplePaper/Sums.lean](SamplePaper/Sums.lean) |
-| Nicomachus's identity in the proof of Theorem 1.1 and in Table 1 | [139–150](paper/paper.tex#L139-L150) | [`SamplePaper.nicomachus`](SamplePaper/Cubes.lean#L27) | [SamplePaper/Cubes.lean](SamplePaper/Cubes.lean) |
-| Nicomachus's identity in the proof of Theorem 1.1 and in Table 1 | [156–163](paper/paper.tex#L156-L163) | [`SamplePaper.nicomachus`](SamplePaper/Cubes.lean#L27) | [SamplePaper/Cubes.lean](SamplePaper/Cubes.lean) |
+| The recurrence in the proof of Lemma 2.2 | [82–85](paper/paper.tex#L82-L85) | [`SamplePaper.triangular_succ`](SamplePaper/Sums.lean#L18) | [SamplePaper/Sums.lean](SamplePaper/Sums.lean) |
+| Nicomachus's identity in the proof of Theorem 1.1 and in Table 1 | [140–151](paper/paper.tex#L140-L151) | [`SamplePaper.nicomachus`](SamplePaper/Cubes.lean#L27) | [SamplePaper/Cubes.lean](SamplePaper/Cubes.lean) |
+| Nicomachus's identity in the proof of Theorem 1.1 and in Table 1 | [157–164](paper/paper.tex#L157-L164) | [`SamplePaper.nicomachus`](SamplePaper/Cubes.lean#L27) | [SamplePaper/Cubes.lean](SamplePaper/Cubes.lean) |
 
 ## Verbatim paper statements
 
