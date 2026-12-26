@@ -1,19 +1,16 @@
-# SPDX-License-Identifier: Apache-2.0
 cff-version: 1.2.0
-message: "If you use this repository, please cite the paper."
+message: "If you use this formalization, please cite it together with the paper."
 type: software
-title: "Companion repository of the paper Sums of odd numbers and of cubes"
-license: Apache-2.0
+title: "Lean formalization of Sums of odd numbers and of cubes"
 authors:
-  - family-names: "Author"
-    given-names: "Sample"
+  - given-names: "Sample"
+    family-names: "Author"
+repository-code: "https://github.com/hoanganhduc/paper-companion-ci-trial"
+license: Apache-2.0
 preferred-citation:
-  type: article
+  type: generic
   title: "Sums of odd numbers and of cubes"
   authors:
-    - family-names: "Author"
-      given-names: "Sample"
-  url: "https://arxiv.org/abs/0000.00000"
-  identifiers:
-    - type: other
-      value: "arXiv:0000.00000"
+    - given-names: "Sample"
+      family-names: "Author"
+  year: 2026

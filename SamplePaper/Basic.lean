@@ -4,8 +4,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 /-!
 # Triangular numbers
 
-The definition that the statement of the main theorem uses. The Challenge
-`audit/Nicomachus` holds a copy of this file under the same module name.
+The main theorem and its statement in Challenge.lean use this definition.
 -/
 
 namespace SamplePaper

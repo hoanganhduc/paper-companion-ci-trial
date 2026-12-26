@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Sums of odd numbers and of cubes"
+  description: >-
+    Lean formalization of the sum of consecutive odd numbers and Nicomachus's identity for the sum of cubes
+  authors: ["Sample Author"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Sums of odd numbers and of cubes"
+    authors: ["Sample Author"]
+    type: "article"
+    location: "paper/paper.tex, version 1 of the paper (24 December 2026), and paper/paper.pdf, compiled from it"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11B83"]
+
+status:
+  scope: >-
+    All seven numbered results are formalized. The proof of Nicomachus's theorem uses no external hypothesis.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "SamplePaper.nicomachus"
+      file: "SamplePaper/Cubes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+  notes: "The Lean formalization was written mainly with Claude Code, using the model Claude Opus 5.5."
+
+fidelity:
+  divergences: >-
+    Lean uses natural numbers for nonnegative integers and a half-open interval for the odd summands in Corollary 3.2. README.md, Section 4, and
+    CORRESPONDENCE.md record the representation choices.
+
+review:
+  status: "unchecked"
+
+alignment:
+  entrypoint: "SamplePaper/Cubes.lean"
+  index: "CORRESPONDENCE.md"
