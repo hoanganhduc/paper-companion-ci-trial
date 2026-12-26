@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Lemma 3.1 · Sums of odd numbers and of cubes</title>
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../../index.html">Home</a><a href="../../../visual/index.html" aria-current="page">Visual</a><a href="../../../lean/index.html">Lean</a><a href="../../../about.html">About</a><a href="https://github.com/hoanganhduc/paper-companion-ci-trial/tree/cac7583e7fc907f467d6852bbb2e7ca18ad8e157">Source</a></nav>
+<main>
+<p class="badges"><span class="badge">Lemma</span> <span class="badge lean">Lean</span></p>
+<h1>Lemma 3.1</h1>
+<p class="facts">Section 3, Sums of cubes · page 3</p>
+<div class="statement"><p>For every integer <span class="nobreak"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">n \ge 0</annotation></semantics></math></span>,</span> we have <span class="nobreak"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>T</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mn>2</mn></msubsup><mo>=</mo><msubsup><mi>T</mi><mi>n</mi><mn>2</mn></msubsup><mo>+</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">T_{n+1}^2 = T_n^2 + (n + 1)^3</annotation></semantics></math></span>.</span></p>
+</div>
+<p class="actions"><a href="../../../lean/index.html#m6">As printed, with its Lean card</a> · <a href="../../../paper.pdf#page=3">PDF page 3</a></p>
+<details class="tex-source"><summary>TeX source of the statement</summary><p class="facts">paper/paper.tex, lines 125–127 at commit <a href="https://github.com/hoanganhduc/paper-companion-ci-trial/blob/cac7583e7fc907f467d6852bbb2e7ca18ad8e157/paper/paper.tex#L125-L127">cac7583e7fc9</a>. sha256 of these lines: <code>21902361d226a4972eec5d276067e14b6027e532cd886baa52147198933a64d8</code></p><pre><code>\begin{lemma}\label{lem:step}
+For every integer $n \ge 0$, we have $T_{n+1}^2 = T_n^2 + (n + 1)^3$.
+\end{lemma}</code></pre></details>
+<h2>Lean</h2>
+<p class="note">Lean declarations marked in this statement.</p><ul class="lean-cards"><li class="lean-card"><a class="card-name" href="../../../lean/decl/SamplePaper.triangular_sq_succ.html">SamplePaper.triangular_sq_succ</a><ul class="card-checks"><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Verify run 52018795269, commit cac7583e7fc9</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul></li></ul>
+<h2>Proof</h2>
+<div class="proof"><p>We expand the square and replace <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>T</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">2T_n</annotation></semantics></math></span> by the closed form of <a href="../lem~3a~gauss/index.html">Lemma 2.2</a>. As in its proof, <span class="nobreak"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>T</mi><mi>n</mi></msub><mo>+</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">T_{n+1} = T_n + (n + 1)</annotation></semantics></math></span>.</span> Hence <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>T</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mn>2</mn></msubsup><mo>=</mo><msubsup><mi>T</mi><mi>n</mi><mn>2</mn></msubsup><mo>+</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>⋅</mo><mn>2</mn><msub><mi>T</mi><mi>n</mi></msub><mo>+</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><msubsup><mi>T</mi><mi>n</mi><mn>2</mn></msubsup><mo>+</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>⋅</mo><mi>n</mi><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><msubsup><mi>T</mi><mi>n</mi><mn>2</mn></msubsup><mo>+</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>3</mn></msup><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">T_{n+1}^2 = T_n^2 + (n + 1) \cdot 2T_n + (n + 1)^2
+            = T_n^2 + (n + 1) \cdot n(n + 1) + (n + 1)^2
+            = T_n^2 + (n + 1)^3 ,</annotation></semantics></math></span> where the second equality is <a href="../lem~3a~gauss/index.html">Lemma 2.2</a>.</p>
+</div>
+<details class="tex-source"><summary>TeX source of the proof</summary><p class="facts">paper/paper.tex, lines 128–137 at commit <a href="https://github.com/hoanganhduc/paper-companion-ci-trial/blob/cac7583e7fc907f467d6852bbb2e7ca18ad8e157/paper/paper.tex#L128-L137">cac7583e7fc9</a>. sha256 of these lines: <code>951fc7e163575f5e32ac935de6b3f3cacb62ce122fe6a5219b62fe21381949af</code></p><pre><code>\begin{proof}
+We expand the square and replace $2T_n$ by the closed form of
+\cref{lem:gauss}. As in its proof, $T_{n+1} = T_n + (n + 1)$. Hence
+\[
+  T_{n+1}^2 = T_n^2 + (n + 1) \cdot 2T_n + (n + 1)^2
+            = T_n^2 + (n + 1) \cdot n(n + 1) + (n + 1)^2
+            = T_n^2 + (n + 1)^3 ,
+\]
+where the second equality is \cref{lem:gauss}.
+\end{proof}</code></pre></details>
+<h2>References</h2>
+<p class="note">Taken from the <code>\ref</code> commands of the statement and proof; not checked.</p><ul><li><a href="../lem~3a~gauss/index.html">Lemma 2.2</a></li></ul>
+</main>
+<footer><p>The <a href="../../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/paper-companion-ci-trial/tree/cac7583e7fc907f467d6852bbb2e7ca18ad8e157">https://github.com/hoanganhduc/paper-companion-ci-trial at cac7583e7fc9</a>. Built 2026-12-26 22:42 UTC. <a href="../../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

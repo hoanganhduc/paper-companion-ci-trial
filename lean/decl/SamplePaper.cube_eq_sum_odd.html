@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>SamplePaper.cube_eq_sum_odd · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/paper-companion-ci-trial/tree/cac7583e7fc907f467d6852bbb2e7ca18ad8e157">Source</a></nav>
+<main>
+<p class="kind">Lean theorem</p><h1><code>SamplePaper.cube_eq_sum_odd</code></h1>
+<p class="facts">Module <code>SamplePaper.Cubes</code></p>
+<p>Corollary 3.2: the cube <code>(n + 1) ^ 3</code> is the sum of the odd numbers <code>2 i + 1</code>
+with <code>triangular n ≤ i &lt; triangular (n + 1)</code>.</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh5">/-- Corollary 3.2: the cube `(n + 1) ^ 3` is the sum of the odd numbers `2 i + 1`</span></span>
+<span class="line"><span class="sh5">with `triangular n ≤ i &#x3C; triangular (n + 1)`. -/</span></span>
+<span class="line"><span class="sh1">theorem</span><span class="sh2"> cube_eq_sum_odd</span><span class="sh3"> (n : ℕ) :</span></span>
+<span class="line"><span class="sh3">    ∑ i ∈ Ico (triangular n) (triangular (n + </span><span class="sh4">1</span><span class="sh3">)), (</span><span class="sh4">2</span><span class="sh3"> * i + </span><span class="sh4">1</span><span class="sh3">) = (n + </span><span class="sh4">1</span><span class="sh3">) ^ </span><span class="sh4">3</span><span class="sh3"> := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> hle : triangular n ≤ triangular (n + </span><span class="sh4">1</span><span class="sh3">) := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">    rw [triangular_succ]</span></span>
+<span class="line"><span class="sh3">    exact Nat.le_add_right _ _</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> h : ∑ i ∈ range (triangular n), (</span><span class="sh4">2</span><span class="sh3"> * i + </span><span class="sh4">1</span><span class="sh3">)</span></span>
+<span class="line"><span class="sh3">      + ∑ i ∈ Ico (triangular n) (triangular (n + </span><span class="sh4">1</span><span class="sh3">)), (</span><span class="sh4">2</span><span class="sh3"> * i + </span><span class="sh4">1</span><span class="sh3">)</span></span>
+<span class="line"><span class="sh3">      = ∑ i ∈ range (triangular (n + </span><span class="sh4">1</span><span class="sh3">)), (</span><span class="sh4">2</span><span class="sh3"> * i + </span><span class="sh4">1</span><span class="sh3">) :=</span></span>
+<span class="line"><span class="sh3">    sum_range_add_sum_Ico _ hle</span></span>
+<span class="line"><span class="sh3">  rw [sum_odd, sum_odd, triangular_sq_succ] at h</span></span>
+<span class="line"><span class="sh3">  exact Nat.add_left_cancel h</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/paper-companion-ci-trial/blob/cac7583e7fc907f467d6852bbb2e7ca18ad8e157/SamplePaper/Cubes.lean#L32-L44">This declaration on GitHub at cac7583e7fc9</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Verify run 52018795269, commit cac7583e7fc9</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m9">Passage 9</a>, page 3 (paper.tex, lines 175–187)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/paper-companion-ci-trial/tree/cac7583e7fc907f467d6852bbb2e7ca18ad8e157">https://github.com/hoanganhduc/paper-companion-ci-trial at cac7583e7fc9</a>. Built 2026-12-26 22:42 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

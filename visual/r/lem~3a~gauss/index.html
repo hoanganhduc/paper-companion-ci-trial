@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Lemma 2.2 · Sums of odd numbers and of cubes</title>
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../../index.html">Home</a><a href="../../../visual/index.html" aria-current="page">Visual</a><a href="../../../lean/index.html">Lean</a><a href="../../../about.html">About</a><a href="https://github.com/hoanganhduc/paper-companion-ci-trial/tree/cac7583e7fc907f467d6852bbb2e7ca18ad8e157">Source</a></nav>
+<main>
+<p class="badges"><span class="badge">Lemma</span> <span class="badge lean">Lean</span></p>
+<h1>Lemma 2.2</h1>
+<p class="facts">Section 2, Triangular numbers and odd numbers · page 2</p>
+<div class="statement"><p>For every integer <span class="nobreak"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">n \ge 0</annotation></semantics></math></span>,</span> we have <span class="nobreak"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>T</mi><mi>n</mi></msub><mo>=</mo><mi>n</mi><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">2T_n = n(n + 1)</annotation></semantics></math></span>.</span></p>
+</div>
+<p class="actions"><a href="../../../lean/index.html#m3">As printed, with its Lean card</a> · <a href="../../../paper.pdf#page=2">PDF page 2</a></p>
+<details class="tex-source"><summary>TeX source of the statement</summary><p class="facts">paper/paper.tex, lines 76–78 at commit <a href="https://github.com/hoanganhduc/paper-companion-ci-trial/blob/cac7583e7fc907f467d6852bbb2e7ca18ad8e157/paper/paper.tex#L76-L78">cac7583e7fc9</a>. sha256 of these lines: <code>dff0695656d8e69065440c6879b2960d22e0bccf443540330dda1d79d58065a3</code></p><pre><code>\begin{lemma}\label{lem:gauss}
+For every integer $n \ge 0$, we have $2T_n = n(n + 1)$.
+\end{lemma}</code></pre></details>
+<h2>Lean</h2>
+<p class="note">Lean declarations marked in this statement.</p><ul class="lean-cards"><li class="lean-card"><a class="card-name" href="../../../lean/decl/SamplePaper.two_mul_triangular.html">SamplePaper.two_mul_triangular</a><ul class="card-checks"><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Verify run 52018795269, commit cac7583e7fc9</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul></li></ul>
+<h2>Proof</h2>
+<div class="proof"><p>We use induction on <span class="nobreak"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span>.</span> For <span class="nobreak"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">n = 0</annotation></semantics></math></span>,</span> both sides are <span class="nobreak"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn></mrow><annotation encoding="application/x-tex">0</annotation></semantics></math></span>.</span> For the induction step,</p>
+<p>the sum that defines <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">T_{n+1}</annotation></semantics></math></span> is the sum that defines <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">T_n</annotation></semantics></math></span> followed by the term <span class="nobreak"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n + 1</annotation></semantics></math></span>,</span> so <span class="nobreak"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>T</mi><mi>n</mi></msub><mo>+</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">T_{n+1} = T_n + (n + 1)</annotation></semantics></math></span>.</span></p>
+<p>By the induction hypothesis, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>2</mn><msub><mi>T</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>2</mn><msub><mi>T</mi><mi>n</mi></msub><mo>+</mo><mn>2</mn><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mi>n</mi><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mn>2</mn><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">2T_{n+1} = 2T_n + 2(n + 1) = n(n + 1) + 2(n + 1) = (n + 1)(n + 2).</annotation></semantics></math></span> This completes the induction.</p>
+</div>
+<details class="tex-source"><summary>TeX source of the proof</summary><p class="facts">paper/paper.tex, lines 79–91 at commit <a href="https://github.com/hoanganhduc/paper-companion-ci-trial/blob/cac7583e7fc907f467d6852bbb2e7ca18ad8e157/paper/paper.tex#L79-L91">cac7583e7fc9</a>. sha256 of these lines: <code>2930ae6ef1053dcdbcdd2ee917b05af3d86364c21eb831105779d8db800f8628</code></p><pre><code>\begin{proof}
+We use induction on $n$. For $n = 0$, both sides are $0$. For the induction
+step,
+% lax begin SamplePaper.triangular_succ
+the sum that defines $T_{n+1}$ is the sum that defines $T_n$ followed by the
+term $n + 1$, so $T_{n+1} = T_n + (n + 1)$.
+% lax end
+By the induction hypothesis,
+\[
+  2T_{n+1} = 2T_n + 2(n + 1) = n(n + 1) + 2(n + 1) = (n + 1)(n + 2).
+\]
+This completes the induction.
+\end{proof}</code></pre></details>
+<h2>References</h2>
+<p class="note">The statement and proof contain no <code>\ref</code> command.</p>
+</main>
+<footer><p>The <a href="../../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/paper-companion-ci-trial/tree/cac7583e7fc907f467d6852bbb2e7ca18ad8e157">https://github.com/hoanganhduc/paper-companion-ci-trial at cac7583e7fc9</a>. Built 2026-12-26 22:42 UTC. <a href="../../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

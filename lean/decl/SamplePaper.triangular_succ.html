@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>SamplePaper.triangular_succ · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/paper-companion-ci-trial/tree/cac7583e7fc907f467d6852bbb2e7ca18ad8e157">Source</a></nav>
+<main>
+<p class="kind">Lean theorem</p><h1><code>SamplePaper.triangular_succ</code></h1>
+<p class="facts">Module <code>SamplePaper.Sums</code></p>
+<p>The sum that defines <code>triangular (n + 1)</code> is the sum that defines
+<code>triangular n</code> followed by the term <code>n + 1</code> (in the proof of Lemma 2.2).</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh5">/-- The sum that defines `triangular (n + 1)` is the sum that defines</span></span>
+<span class="line"><span class="sh5">`triangular n` followed by the term `n + 1` (in the proof of Lemma 2.2). -/</span></span>
+<span class="line"><span class="sh1">theorem</span><span class="sh2"> triangular_succ</span><span class="sh3"> (n : ℕ) : triangular (n + </span><span class="sh4">1</span><span class="sh3">) = triangular n + (n + </span><span class="sh4">1</span><span class="sh3">) := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">  simp only [triangular]</span></span>
+<span class="line"><span class="sh3">  exact sum_range_succ (</span><span class="sh1">fun</span><span class="sh3"> i => i) (n + </span><span class="sh4">1</span><span class="sh3">)</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/paper-companion-ci-trial/blob/cac7583e7fc907f467d6852bbb2e7ca18ad8e157/SamplePaper/Sums.lean#L16-L20">This declaration on GitHub at cac7583e7fc9</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Verify run 52018795269, commit cac7583e7fc9</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m4">Passage 4</a>, page 2 (paper.tex, lines 82–85)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/paper-companion-ci-trial/tree/cac7583e7fc907f467d6852bbb2e7ca18ad8e157">https://github.com/hoanganhduc/paper-companion-ci-trial at cac7583e7fc9</a>. Built 2026-12-26 22:42 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>
